@@ -25,7 +25,7 @@ const Resume = () => {
           <a
             href={resume.pdf}
             download={resume.pdfName}
-            className='bg-[#915EFF] hover:bg-[#7a45f0] py-3 px-6 rounded-xl text-white font-bold transition-colors'
+            className='bg-[#915EFF] hover:bg-[#7a45f0] py-3 px-6 rounded-xl text-[#fff] font-bold transition-colors'
           >
             Download PDF
           </a>
@@ -49,7 +49,7 @@ const Resume = () => {
           <iframe
             src={`${resume.pdf}#view=FitH&toolbar=1`}
             title='Engr Usama Ahmed CV'
-            className='w-full h-[85vh] min-h-[600px] bg-white'
+            className='w-full h-[85vh] min-h-[600px] bg-[#fff]'
           />
         </div>
         <div className='md:hidden bg-tertiary rounded-2xl p-6 text-center'>

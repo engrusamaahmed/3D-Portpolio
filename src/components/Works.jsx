@@ -40,7 +40,7 @@ const ProjectCard = ({
             />
           ) : (
             <div className="w-full h-full rounded-2xl bg-gradient-to-br from-[#804dee] to-[#1d1836] flex flex-col justify-center items-center p-6 text-center">
-              <p className="text-white font-black text-[28px] leading-tight">
+              <p className="text-[#fff] font-black text-[28px] leading-tight">
                 {name}
               </p>
             </div>
@@ -60,7 +60,7 @@ const ProjectCard = ({
                     className="w-1/2 h-1/2 object-contain"
                   />
                 ) : (
-                  <span className="text-white text-[18px] font-bold">↗</span>
+                  <span className="text-[#fff] text-[18px] font-bold">↗</span>
                 )}
               </div>
             </div>
@@ -84,7 +84,7 @@ const ProjectCard = ({
           <button
             type="button"
             onClick={onOpenCaseStudy}
-            className="mt-4 w-full py-2.5 rounded-xl border border-[#915EFF]/50 text-white text-[14px] font-semibold hover:bg-[#915EFF] transition-colors"
+            className="mt-4 w-full py-2.5 rounded-xl border border-[#915EFF]/50 text-white text-[14px] font-semibold hover:bg-[#915EFF] hover:text-[#fff] transition-colors"
           >
             Read case study →
           </button>
@@ -124,7 +124,7 @@ const CaseStudyModal = ({ project, onClose }) => {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full black-gradient text-white text-[22px] leading-none"
+          className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full black-gradient text-[#fff] text-[22px] leading-none"
         >
           ×
         </button>
@@ -172,7 +172,7 @@ const CaseStudyModal = ({ project, onClose }) => {
               href={source_code_link}
               target="_blank"
               rel="noreferrer"
-              className="inline-block mt-8 bg-[#915EFF] hover:bg-[#7a45f0] py-3 px-6 rounded-xl text-white font-bold transition-colors"
+              className="inline-block mt-8 bg-[#915EFF] hover:bg-[#7a45f0] py-3 px-6 rounded-xl text-[#fff] font-bold transition-colors"
             >
               Visit live site ↗
             </a>

@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Apply the saved light/dark theme before the page paints, to avoid a flash. -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/dp.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Engr Usama Ahmed | DevOps & Full-Stack Software Engineer</title>

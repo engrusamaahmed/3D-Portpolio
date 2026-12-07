@@ -43,7 +43,7 @@ const CertBadge = ({ index, title, level, issuer, logo, accent, verifyUrl }) => 
   >
     <div className='bg-tertiary rounded-2xl p-5 h-full flex items-center gap-5'>
       <div
-        className='shrink-0 w-20 h-20 rounded-full bg-white flex items-center justify-center'
+        className='shrink-0 w-20 h-20 rounded-full bg-[#fff] flex items-center justify-center'
         style={{ boxShadow: `0 0 0 4px ${accent}55, 0 0 24px ${accent}55` }}
       >
         <img src={logo} alt={issuer} className='w-12 h-12 object-contain' />
@@ -106,7 +106,7 @@ const AwardFeature = ({ title, year, issuer, description, presentedAt, image, fu
             loading='lazy'
             className='w-full h-full max-h-[460px] object-cover transition-transform duration-500 group-hover:scale-105'
           />
-          <span className='absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[12px] text-white opacity-90 group-hover:opacity-100'>
+          <span className='absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[12px] text-[#fff] opacity-90 group-hover:opacity-100'>
             🔍 Click to enlarge
           </span>
         </button>
@@ -114,14 +114,14 @@ const AwardFeature = ({ title, year, issuer, description, presentedAt, image, fu
         <div className='p-6 sm:p-8 flex flex-col justify-center'>
           <div className='flex items-center gap-3'>
             <span className='text-[40px]' aria-hidden='true'>🏆</span>
-            <span className='rounded-full border border-[#f5c26b]/60 bg-[#f5c26b]/10 px-3 py-1 text-[13px] font-semibold text-[#f5c26b]'>
+            <span className='rounded-full border border-[#f5c26b]/60 bg-[#f5c26b]/10 px-3 py-1 text-[13px] font-semibold text-gold'>
               {year}
             </span>
           </div>
           <h3 className='mt-4 text-white font-black text-[26px] sm:text-[32px] leading-tight'>
             {title}
           </h3>
-          <p className='mt-1 text-[#f5c26b] font-semibold text-[16px]'>{issuer}</p>
+          <p className='mt-1 text-gold font-semibold text-[16px]'>{issuer}</p>
           <p className='mt-4 text-white-100 text-[16px] leading-[28px]'>{description}</p>
           <p className='mt-3 text-secondary text-[14px] italic'>{presentedAt}</p>
         </div>
@@ -140,13 +140,13 @@ const AwardFeature = ({ title, year, issuer, description, presentedAt, image, fu
               type='button'
               onClick={() => setOpen(false)}
               aria-label='Close'
-              className='absolute top-4 right-4 w-11 h-11 rounded-full black-gradient text-white text-[24px] leading-none'
+              className='absolute top-4 right-4 w-11 h-11 rounded-full black-gradient text-[#fff] text-[24px] leading-none'
             >
               ×
             </button>
             <figure className='max-w-6xl w-full' onClick={(e) => e.stopPropagation()}>
               <img src={fullImage} alt={`${title} presentation at ${issuer}`} className='w-full max-h-[80vh] object-contain rounded-xl' />
-              <figcaption className='mt-3 text-center text-white-100 text-[14px]'>
+              <figcaption className='mt-3 text-center text-[#f3f3f3] text-[14px]'>
                 {title} {year}, {issuer}. {presentedAt}
               </figcaption>
             </figure>

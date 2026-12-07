@@ -4,16 +4,22 @@ module.exports = {
   mode: "jit",
   theme: {
     extend: {
+      // Theme colours live in CSS variables (src/index.css) so light/dark mode can swap them.
       colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        primary: "rgb(var(--c-primary) / <alpha-value>)",
+        secondary: "rgb(var(--c-secondary) / <alpha-value>)",
+        tertiary: "rgb(var(--c-tertiary) / <alpha-value>)",
+        "black-100": "rgb(var(--c-black-100) / <alpha-value>)",
+        "black-200": "rgb(var(--c-black-200) / <alpha-value>)",
+        "white-100": "rgb(var(--c-white-100) / <alpha-value>)",
+        // "white" is the heading/text colour: white in dark mode, near-black in light mode.
+        // Use text-[#fff] for text that must stay white (e.g. on purple buttons).
+        white: "rgb(var(--c-heading) / <alpha-value>)",
+        sub: "rgb(var(--c-sub) / <alpha-value>)",
+        gold: "rgb(var(--c-gold) / <alpha-value>)",
       },
       boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+        card: "0px 35px 120px -15px var(--shadow-card)",
       },
       screens: {
         xs: "450px",

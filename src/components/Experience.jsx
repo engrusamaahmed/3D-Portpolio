@@ -14,9 +14,10 @@ import { textVariant } from "../utils/motion";
 
 const ExperienceCard = ({experience}) => (
   <VerticalTimelineElement
-  contentStyle={{background : '#1d1836' , color : '#fff'}}
-  contentArrowStyle={{borderRight : '7px solid #232631'}}
+  contentStyle={{background : 'rgb(var(--c-tertiary))' , color : 'rgb(var(--c-heading))', boxShadow: '0 3px 0 rgb(var(--c-black-200))'}}
+  contentArrowStyle={{borderRight : '7px solid rgb(var(--c-tertiary))'}}
   date={experience.date}
+  dateClassName="text-white"
   iconStyle={{background : experience.iconBg}}
   icon = {
     <div className="flex justify-center items-center w-full h-full">
@@ -70,7 +71,7 @@ const Experience = () => {
       </motion.div>
 
       <div className="mt-20 flex flex-col">
-      <VerticalTimeline>
+      <VerticalTimeline lineColor="rgb(var(--c-secondary) / 0.5)">
         {experiences.map((experience,index)=> (
           <ExperienceCard key={index} experience={experience} />
         ))}

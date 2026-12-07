@@ -71,7 +71,7 @@ const Hero = () => {
           <div className='mt-6 flex flex-wrap gap-3 pointer-events-auto'>
             <a
               href='#contact'
-              className='bg-[#915EFF] hover:bg-[#7a45f0] py-3 px-6 rounded-xl text-white font-bold shadow-lg shadow-[#915EFF]/30 transition-colors'
+              className='bg-[#915EFF] hover:bg-[#7a45f0] py-3 px-6 rounded-xl text-[#fff] font-bold shadow-lg shadow-[#915EFF]/30 transition-colors'
             >
               Hire Me
             </a>
@@ -86,7 +86,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <ComputersCanvas />
+      <ComputersCanvas/>
 
       <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center'>
         <a href='#about'>
