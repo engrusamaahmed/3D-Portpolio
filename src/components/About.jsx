@@ -3,7 +3,7 @@ import {Tilt} from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { services } from "../constants";
+import { services, certifications, achievements } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 // hello
@@ -47,11 +47,49 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I'm a skilled software engineer with experience in TypeScript and
-        JavaScript, and expertise in frameworks like React.js, Next.js, and Node.js. I'm a quick learner and collaborate closely with clients to
-        create efficient, scalable, and user-friendly solutions that solve
-        real-world problems. Let's work together to bring your ideas to life!
+        I'm a Cloud, DevOps and Full-Stack Software Engineer with 3+ years of
+        experience designing, building and deploying scalable, secure
+        applications for Saudi healthcare, US telecom and enterprise clients. I
+        work across AWS, Azure and Huawei Cloud, containerize and orchestrate
+        with Docker, Kubernetes and Helm, manage infrastructure as code with
+        Terraform, and automate releases with CI/CD, backed by full-stack
+        development in Node.js, NestJS, React, Next.js and Vue.js with
+        PostgreSQL, MySQL and MongoDB. I also build AI chatbots, AI agents and
+        n8n automations into real products. I care about systems that stay
+        reliable, secure and maintainable long after release.
       </motion.p>
+
+      <motion.div
+        variants={fadeIn("", "", 0.2, 1)}
+        className='mt-8 grid sm:grid-cols-2 gap-6 max-w-4xl'
+      >
+        <div>
+          <p className={styles.sectionSubText}>Certifications</p>
+          <ul className='mt-3 space-y-2'>
+            {certifications.map((cert) => (
+              <li key={cert.title} className='text-white text-[15px]'>
+                {cert.title}
+                <span className='block text-secondary text-[13px]'>
+                  {cert.issuer}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className={styles.sectionSubText}>Achievements</p>
+          <ul className='mt-3 space-y-2'>
+            {achievements.map((item) => (
+              <li key={item.title} className='text-white text-[15px]'>
+                {item.title}
+                <span className='block text-secondary text-[13px]'>
+                  {item.issuer}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </motion.div>
 
       <div className='mt-20 flex flex-wrap gap-10'>
         {services.map((service, index) => (

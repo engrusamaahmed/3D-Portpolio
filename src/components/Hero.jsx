@@ -16,11 +16,11 @@ const Hero = () => {
 
         <div>
           <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className='text-[#915EFF]'>Usama Ahmed</span>
+            Hi, I'm <span className='text-[#915EFF]'>Engr Usama Ahmed</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I develop web applications using React Js, Next Js & Node Js. <br className='sm:block hidden' />
-            
+            DevOps & Full-Stack Software Engineer. <br className='sm:block hidden' />
+            I build and ship cloud apps with AWS, Kubernetes, Terraform, Node.js & React.
           </p>
         </div>
       </div>

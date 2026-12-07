@@ -18,6 +18,14 @@ import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
 import threejs from "./tech/threejs.svg";
+import docker from "./tech/docker.png";
+import aws from "./tech/aws.svg";
+import kubernetes from "./tech/kubernetes.svg";
+import terraform from "./tech/terraform.svg";
+import nestjs from "./tech/nestjs.svg";
+import nextjs from "./tech/nextjs.svg";
+import vuejs from "./tech/vuejs.svg";
+import postgresql from "./tech/postgresql.svg";
 import meta from "./company/meta.png";
 
 
@@ -43,5 +51,13 @@ export {
   typescript,
   threejs,
   meta,
+  docker,
+  aws,
+  kubernetes,
+  terraform,
+  nestjs,
+  nextjs,
+  vuejs,
+  postgresql,
 
 };

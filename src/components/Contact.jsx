@@ -1,10 +1,10 @@
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
 import { EarthCanvas } from "./canvas";
 import { SectionWrapper } from "../hoc";
+import { profile } from "../constants";
 import { slideIn } from "../utils/motion";
 
 const Contact = () => {
@@ -13,6 +13,7 @@ const Contact = () => {
     name: "",
     email: "",
     message: "",
+    _honey: "",
   });
 
   const [loading, setLoading] = useState(false);
@@ -27,41 +28,48 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return;
     setLoading(true);
 
-    emailjs
-      .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: "JavaScript Mastery",
-          from_email: form.email,
-          to_email: "sujata@jsmastery.pro",
+    try {
+      if (!profile.web3formsAccessKey) {
+        throw new Error("Contact form access key is not set");
+      }
+
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: profile.web3formsAccessKey,
+          subject: `Portfolio message from ${form.name}`,
+          from_name: "Portfolio Contact Form",
+          name: form.name,
+          email: form.email,
+          replyto: form.email,
           message: form.message,
-        },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
+          botcheck: form._honey,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || `Request failed (${res.status})`);
+      }
 
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
-
-          alert("Ahh, something went wrong. Please try again.");
-        }
+      alert("Thank you. I will get back to you as soon as possible.");
+      setForm({ name: "", email: "", message: "", _honey: "" });
+    } catch (error) {
+      console.error(error);
+      alert(
+        `Sorry, your message could not be sent. Please email me directly at ${profile.email}.`
       );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -75,6 +83,19 @@ const Contact = () => {
         <p className={styles.sectionSubText}>Get in touch</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
 
+        <div className='mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px]'>
+          <a href={`mailto:${profile.email}`} className='text-secondary hover:text-white'>
+            {profile.email}
+          </a>
+          <a href={profile.linkedin} target='_blank' rel='noreferrer' className='text-secondary hover:text-white'>
+            LinkedIn
+          </a>
+          <a href={profile.github} target='_blank' rel='noreferrer' className='text-secondary hover:text-white'>
+            GitHub
+          </a>
+          <span className='text-secondary'>{profile.location}</span>
+        </div>
+
         <form
           ref={formRef}
           onSubmit={handleSubmit}
@@ -85,6 +106,7 @@ const Contact = () => {
             <input
               type='text'
               name='name'
+              required
               value={form.name}
               onChange={handleChange}
               placeholder="What's your good name?"
@@ -96,9 +118,10 @@ const Contact = () => {
             <input
               type='email'
               name='email'
+              required
               value={form.email}
               onChange={handleChange}
-              placeholder="What's your web address?"
+              placeholder="What's your email address?"
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
@@ -107,6 +130,7 @@ const Contact = () => {
             <textarea
               rows={7}
               name='message'
+              required
               value={form.message}
               onChange={handleChange}
               placeholder='What you want to say?'
@@ -114,8 +138,21 @@ const Contact = () => {
             />
           </label>
 
+          {/* Hidden spam trap: real visitors never fill this in. */}
+          <input
+            type='text'
+            name='_honey'
+            value={form._honey}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete='off'
+            className='hidden'
+            aria-hidden='true'
+          />
+
           <button
             type='submit'
+            disabled={loading}
             className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
           >
             {loading ? "Sending..." : "Send"}
