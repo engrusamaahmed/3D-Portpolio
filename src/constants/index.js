@@ -37,10 +37,19 @@ export const navLinks = [
     title: "Work",
   },
   {
+    id: "resume",
+    title: "Resume",
+  },
+  {
     id: "contact",
     title: "Contact",
   },
 ];
+
+export const resume = {
+  pdf: "/resume/Muhammad_Usama_Ahmed_CV.pdf",
+  pdfName: "Muhammad_Usama_Ahmed_CV.pdf",
+};
 
 export const profile = {
   name: "Muhammad Usama Ahmed",
@@ -287,7 +296,7 @@ const projects = [
       { name: "Material UI", color: "pink-text-gradient" },
     ],
     image: liboexProject,
-    source_code_link: "https://github.com/usama2333/Libonex-Cryptocurrency-exchange",
+    source_code_link: "",
   },
   {
     name: "Nynx",
@@ -299,7 +308,7 @@ const projects = [
       { name: "Material UI", color: "pink-text-gradient" },
     ],
     image: nynxProject,
-    source_code_link: "https://github.com/usama2333/Project",
+    source_code_link: "",
   },
 ];
 

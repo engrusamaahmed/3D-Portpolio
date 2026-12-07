@@ -5,6 +5,7 @@ import Hero from "./components/Hero";
 import Experience from "./components/Experience";
 import Tech from "./components/Tech";
 import Works from "./components/Works";
+import Resume from "./components/Resume";
 import Feedbacks from "./components/Feedbacks";
 import Contact from "./components/Contact";
 import Stars from "./components/canvas/Stars";
@@ -23,6 +24,7 @@ const App = () => {
           <Experience />
         <Tech />
         <Works />
+        <Resume />
          {/* <Feedbacks /> */}
         <div className='relative z-0'>
           <Contact />
