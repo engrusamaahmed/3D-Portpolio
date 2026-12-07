@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {Tilt} from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { services, certifications, achievements } from "../constants";
+import { services, certifications, achievements, stats } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motion";
 // hello
@@ -35,6 +36,127 @@ const ServiceCard = ({ index, title, icon }) => (
   </Tilt>
 );
 
+const CertBadge = ({ index, title, level, issuer, logo, accent, verifyUrl }) => (
+  <motion.div
+    variants={fadeIn("up", "spring", index * 0.2, 0.75)}
+    className='green-pink-gradient p-[1px] rounded-2xl shadow-card'
+  >
+    <div className='bg-tertiary rounded-2xl p-5 h-full flex items-center gap-5'>
+      <div
+        className='shrink-0 w-20 h-20 rounded-full bg-white flex items-center justify-center'
+        style={{ boxShadow: `0 0 0 4px ${accent}55, 0 0 24px ${accent}55` }}
+      >
+        <img src={logo} alt={issuer} className='w-12 h-12 object-contain' />
+      </div>
+      <div className='min-w-0'>
+        <p className='text-[12px] uppercase tracking-wider' style={{ color: accent }}>
+          {issuer}
+        </p>
+        <h3 className='text-white font-bold text-[18px] leading-snug'>{title}</h3>
+        <p className='text-secondary text-[14px]'>{level}</p>
+        {verifyUrl ? (
+          <a
+            href={verifyUrl}
+            target='_blank'
+            rel='noreferrer'
+            className='inline-block mt-2 text-[13px] text-white underline decoration-[#915EFF] underline-offset-4 hover:text-[#915EFF]'
+          >
+            Verify credential ↗
+          </a>
+        ) : (
+          <span className='inline-flex items-center gap-1 mt-2 text-[13px] text-green-400'>
+            ✓ Certified
+          </span>
+        )}
+      </div>
+    </div>
+  </motion.div>
+);
+
+const AwardFeature = ({ title, year, issuer, description, presentedAt, image, fullImage }) => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [open]);
+
+  return (
+    <motion.div
+      variants={fadeIn("up", "spring", 0.2, 0.75)}
+      className='mt-4 p-[1px] rounded-2xl shadow-card bg-gradient-to-r from-[#f5c26b] via-[#915EFF] to-[#f5c26b]'
+    >
+      <div className='bg-tertiary rounded-2xl overflow-hidden grid md:grid-cols-[1.15fr_1fr]'>
+        <button
+          type='button'
+          onClick={() => setOpen(true)}
+          className='group relative block overflow-hidden text-left'
+          aria-label='View award photo'
+        >
+          <img
+            src={image}
+            alt={`${title} presentation at ${issuer}`}
+            loading='lazy'
+            className='w-full h-full max-h-[460px] object-cover transition-transform duration-500 group-hover:scale-105'
+          />
+          <span className='absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[12px] text-white opacity-90 group-hover:opacity-100'>
+            🔍 Click to enlarge
+          </span>
+        </button>
+
+        <div className='p-6 sm:p-8 flex flex-col justify-center'>
+          <div className='flex items-center gap-3'>
+            <span className='text-[40px]' aria-hidden='true'>🏆</span>
+            <span className='rounded-full border border-[#f5c26b]/60 bg-[#f5c26b]/10 px-3 py-1 text-[13px] font-semibold text-[#f5c26b]'>
+              {year}
+            </span>
+          </div>
+          <h3 className='mt-4 text-white font-black text-[26px] sm:text-[32px] leading-tight'>
+            {title}
+          </h3>
+          <p className='mt-1 text-[#f5c26b] font-semibold text-[16px]'>{issuer}</p>
+          <p className='mt-4 text-white-100 text-[16px] leading-[28px]'>{description}</p>
+          <p className='mt-3 text-secondary text-[14px] italic'>{presentedAt}</p>
+        </div>
+      </div>
+
+      {open &&
+        createPortal(
+          <div
+            className='fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4'
+            onClick={() => setOpen(false)}
+            role='dialog'
+            aria-modal='true'
+            aria-label={`${title} photo`}
+          >
+            <button
+              type='button'
+              onClick={() => setOpen(false)}
+              aria-label='Close'
+              className='absolute top-4 right-4 w-11 h-11 rounded-full black-gradient text-white text-[24px] leading-none'
+            >
+              ×
+            </button>
+            <figure className='max-w-6xl w-full' onClick={(e) => e.stopPropagation()}>
+              <img src={fullImage} alt={`${title} presentation at ${issuer}`} className='w-full max-h-[80vh] object-contain rounded-xl' />
+              <figcaption className='mt-3 text-center text-white-100 text-[14px]'>
+                {title} {year}, {issuer}. {presentedAt}
+              </figcaption>
+            </figure>
+          </div>,
+          document.body
+        )}
+    </motion.div>
+  );
+};
+
 const About = () => {
   return (
     <>
@@ -47,7 +169,7 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]'
       >
-        I'm a Cloud, DevOps and Full-Stack Software Engineer with 3+ years of
+        I'm a Cloud, DevOps and Full-Stack Software Engineer with 4 years of
         experience designing, building and deploying scalable, secure
         applications for Saudi healthcare, US telecom and enterprise clients. I
         work across AWS, Azure and Huawei Cloud, containerize and orchestrate
@@ -61,35 +183,36 @@ const About = () => {
 
       <motion.div
         variants={fadeIn("", "", 0.2, 1)}
-        className='mt-8 grid sm:grid-cols-2 gap-6 max-w-4xl'
+        className='mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4'
       >
-        <div>
-          <p className={styles.sectionSubText}>Certifications</p>
-          <ul className='mt-3 space-y-2'>
-            {certifications.map((cert) => (
-              <li key={cert.title} className='text-white text-[15px]'>
-                {cert.title}
-                <span className='block text-secondary text-[13px]'>
-                  {cert.issuer}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className={styles.sectionSubText}>Achievements</p>
-          <ul className='mt-3 space-y-2'>
-            {achievements.map((item) => (
-              <li key={item.title} className='text-white text-[15px]'>
-                {item.title}
-                <span className='block text-secondary text-[13px]'>
-                  {item.issuer}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {stats.map((stat) => (
+          <div
+            key={stat.label}
+            className='bg-tertiary rounded-2xl py-5 px-4 text-center border border-[#915EFF]/20'
+          >
+            <p className='text-[40px] sm:text-[48px] font-black leading-none bg-gradient-to-r from-[#915EFF] to-[#00cea8] bg-clip-text text-transparent'>
+              {stat.value}
+            </p>
+            <p className='mt-2 text-secondary text-[14px]'>{stat.label}</p>
+          </div>
+        ))}
       </motion.div>
+
+      <div className='mt-12'>
+        <p className={styles.sectionSubText}>Certifications</p>
+        <div className='mt-4 grid md:grid-cols-2 gap-6'>
+          {certifications.map((cert, index) => (
+            <CertBadge key={cert.title} index={index} {...cert} />
+          ))}
+        </div>
+      </div>
+
+      <div className='mt-12'>
+        <p className={styles.sectionSubText}>Recognition</p>
+        {achievements.map((award) => (
+          <AwardFeature key={award.title} {...award} />
+        ))}
+      </div>
 
       <div className='mt-20 flex flex-wrap gap-10'>
         {services.map((service, index) => (

@@ -31,6 +31,9 @@ const App = () => {
           {/* <StarsCanvas /> */}
           <Stars/>
         </div>
+        <footer className='border-t border-white/10 py-6 px-6 text-center text-[13px] text-secondary'>
+          <p>© {new Date().getFullYear()} Engr Usama Ahmed. All rights reserved.</p>
+        </footer>
       </div>
     </BrowserRouter>
   );

@@ -26,6 +26,7 @@ import nestjs from "./tech/nestjs.svg";
 import nextjs from "./tech/nextjs.svg";
 import vuejs from "./tech/vuejs.svg";
 import postgresql from "./tech/postgresql.svg";
+import huawei from "./tech/huawei.svg";
 import meta from "./company/meta.png";
 
 
@@ -59,5 +60,6 @@ export {
   nextjs,
   vuejs,
   postgresql,
+  huawei,
 
 };

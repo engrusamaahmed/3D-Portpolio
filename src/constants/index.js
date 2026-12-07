@@ -15,9 +15,12 @@ import {
   nextjs,
   vuejs,
   postgresql,
+  huawei,
   meta,
 } from "../assets";
 import almoosaProject from "../assets/almoosaProject.jpg";
+import awardCard from "../assets/award-card.webp";
+import awardFull from "../assets/award-full.webp";
 import dashboard from "../assets/dashboard.jpg";
 import nynxProject from "../assets/nynxProject.jpg";
 import dashboardProject from "../assets/dashboardProject.jpg";
@@ -62,7 +65,22 @@ export const profile = {
   // (enter your email; the key arrives in your inbox) and paste it here.
   // It is safe to keep in the site's code; it can only send mail to you.
   web3formsAccessKey: "68784589-c58b-48a6-9fb6-31d4ab2f3943",
+  // Rotated in the hero's typing line.
+  roles: [
+    "DevOps Engineer",
+    "Full-Stack Developer",
+    "Cloud Engineer",
+    "AI & Automation Builder",
+  ],
+  openToWork: true,
 };
+
+export const stats = [
+  { value: "4", label: "Years of experience" },
+  { value: "2", label: "Cloud certifications" },
+  { value: "10+", label: "Production projects" },
+  { value: "3", label: "Countries served" },
+];
 
 const services = [
   {
@@ -83,21 +101,36 @@ const services = [
   },
 ];
 
+// verifyUrl: paste your Credly / AWS verification link to show a "Verify" button.
 const certifications = [
   {
-    title: "AWS Certified Solutions Architect - Associate",
-    issuer: "Amazon Web Services (AWS)",
+    title: "AWS Certified Solutions Architect",
+    level: "Associate",
+    issuer: "Amazon Web Services",
+    logo: aws,
+    accent: "#FF9900",
+    verifyUrl: "",
   },
   {
-    title: "Huawei Cloud Developer Associate - Tech Essentials (HCCDA)",
+    title: "Huawei Cloud Developer Associate",
+    level: "HCCDA - Tech Essentials",
     issuer: "Huawei",
+    logo: huawei,
+    accent: "#FF0000",
+    verifyUrl: "",
   },
 ];
 
 const achievements = [
   {
-    title: "Performance Excellence Award, 2026",
+    title: "Performance Excellence Award",
+    year: "2026",
     issuer: "DevBatch Group of Companies",
+    description:
+      "Recognised company-wide for outstanding achievement and exceptional dedication as a Software Engineer.",
+    presentedAt: "Presented by the Chairman at the DevBatch annual awards ceremony.",
+    image: awardCard,
+    fullImage: awardFull,
   },
 ];
 
@@ -185,6 +218,23 @@ const experiences = [
 
 const testimonials = [];
 
+const TELECOM_CASE_STUDY = {
+      client: "US telecom (RedPocket, FreedomPop, Unreal Mobile)",
+      role: "Full-stack & DevOps engineer",
+      challenge:
+        "Three customer-facing telecom platforms needed new features shipped often, with consistent environments and releases that were safe to roll back.",
+      built: [
+        "Full-stack features across all three brands with Node.js, React and REST APIs.",
+        "Containerized the applications with Docker and deployed them to Kubernetes with Helm charts for repeatable, versioned releases with easy rollbacks.",
+        "Provisioned and managed AWS infrastructure as code with Terraform, keeping development, staging and production consistent.",
+        "CI/CD pipelines and monitoring of Linux-based environments.",
+        "Performance and security audits across the platforms.",
+      ],
+      outcome:
+        "Less manual release work, fewer deployment errors, faster resolution of production issues, and faster, more stable and more secure platforms.",
+      stack: ["Node.js", "React", "Docker", "Kubernetes", "Helm", "Terraform", "AWS", "CI/CD", "Linux"],
+    };
+
 const projects = [
   {
     name: "Almoosa Health Group",
@@ -198,10 +248,41 @@ const projects = [
       { name: "CI/CD", color: "green-text-gradient" },
     ],
     image: almoosaProject,
+    caseStudy: {
+      client: "Almoosa Health Group, Saudi Arabia",
+      role: "Core full-stack engineer (flagship project)",
+      challenge:
+        "One of Saudi Arabia's leading healthcare groups needed a hospital management system with a patient portal and an admin portal, handling sensitive patient data and frequent releases.",
+      built: [
+        "Frontend (Vue.js), backend (NestJS) and database (PostgreSQL) work across both portals.",
+        "An AI-powered chatbot that books patient appointments and gives personalised suggestions.",
+        "CI/CD pipelines that automate build, test and deployment of the portals.",
+        "PostgreSQL schemas for patient, appointment and administrative data that stay fast as data grows.",
+        "Security audits and role-based access control to protect patient data.",
+      ],
+      outcome:
+        "A faster, self-service booking journey for patients, and frequent, reliable releases that meet healthcare security expectations.",
+      stack: ["Vue.js", "NestJS", "PostgreSQL", "AI Chatbot", "CI/CD", "RBAC"],
+    },
     source_code_link: "https://patientportal.almoosahospital.com.sa/auth/user/dashboard",
   },
   {
     name: "NOAH ERP",
+    caseStudy: {
+      client: "NOAH ERP (ongoing)",
+      role: "Full-stack engineer, building from scratch",
+      challenge:
+        "Run an organisation's whole order lifecycle, from customer orders through production to shipment, across operations in Pakistan and China, in one system.",
+      built: [
+        "A complete ERP solution built from scratch with React and NestJS.",
+        "Order lifecycle management from customer order to production to shipment.",
+        "Role-based workspaces for teams, HR, managers, team leads, developers and designers.",
+        "AI that drafts email replies, and AI agents that answer user queries inside the platform.",
+      ],
+      outcome:
+        "One platform for the whole organisation, with AI taking routine email and support questions off the team.",
+      stack: ["React", "NestJS", "AI Agents", "AI Email Automation", "RBAC"],
+    },
     description:
       "Complete ERP system built from scratch. It runs the full order lifecycle, from customer orders through production to shipment, across Pakistan and China, with role-based workspaces, AI email replies and AI agents that answer user queries.",
     tags: [
@@ -214,6 +295,7 @@ const projects = [
   },
   {
     name: "RedPocket",
+    caseStudy: TELECOM_CASE_STUDY,
     description:
       "Customer-facing platform for a US wireless carrier. Full-stack features with Node.js and React, shipped as Docker containers to Kubernetes with Helm, on AWS infrastructure managed with Terraform.",
     tags: [
@@ -227,6 +309,7 @@ const projects = [
   },
   {
     name: "FreedomPop",
+    caseStudy: TELECOM_CASE_STUDY,
     description:
       "US telecom brand's web platform. Built and maintained features, CI/CD pipelines and Linux environments, and ran performance and security audits to improve speed, stability and security.",
     tags: [
@@ -240,6 +323,7 @@ const projects = [
   },
   {
     name: "Unreal Mobile",
+    caseStudy: TELECOM_CASE_STUDY,
     description:
       "US telecom brand's customer site and service management. Responsive web and mobile frontend, REST API integration and repeatable, versioned releases through Helm charts.",
     tags: [
