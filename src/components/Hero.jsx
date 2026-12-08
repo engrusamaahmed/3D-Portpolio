@@ -108,7 +108,7 @@ const Hero = () => {
       </div>
 
       {/* On phones the model sits below the text instead of behind it. */}
-      <div className='absolute inset-x-0 top-[40%] bottom-[7%] sm:inset-0'>
+      <div className='absolute inset-x-0 top-[45%] bottom-[7%] sm:inset-0'>
         <ComputersCanvas/>
       </div>
 
