@@ -48,7 +48,7 @@ export const profile = {
   role: "DevOps & Full-Stack Software Engineer",
   email: "engrusama.dev@gmail.com",
   location: "Lahore, Pakistan",
-  linkedin: "https://www.linkedin.com/in/engr-usama-ahmed-890862241",
+  linkedin: "https://www.linkedin.com/in/engrusamaahmed/",
   github: "https://github.com/engrusamaahmed",
   // Contact form delivery: get a free access key at https://web3forms.com
   // (enter your email; the key arrives in your inbox) and paste it here.

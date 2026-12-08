@@ -36,9 +36,9 @@ const Hero = () => {
   const role = useTypingText(profile.roles);
 
   return (
-    <section className={`relative w-full h-screen mx-auto`}>
+    <section className={`relative w-full min-h-screen sm:h-screen mx-auto`}>
       <div
-        className={`absolute inset-0 top-[96px] sm:top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 z-10 pointer-events-none`}
+        className={`relative pt-[96px] sm:pt-0 sm:absolute sm:inset-0 sm:top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 z-10 pointer-events-none`}
       >
         <div className='flex flex-col justify-center items-center mt-5'>
           <div className='w-5 h-5 rounded-full bg-[#915EFF]' />
@@ -107,8 +107,11 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* On phones the model sits below the text instead of behind it. */}
-      <div className='absolute inset-x-0 top-[45%] bottom-[7%] sm:inset-0'>
+      {/* On phones the model sits in the flow right under the text, so the gap
+          below Download CV is the same on every screen height. The negative
+          margin cancels the empty space above the desk inside the canvas,
+          leaving a 40px gap. */}
+      <div className='relative h-[420px] -mt-[97px] sm:mt-0 sm:h-auto sm:absolute sm:inset-0'>
         <ComputersCanvas/>
       </div>
 
