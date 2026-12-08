@@ -38,7 +38,7 @@ const Hero = () => {
   return (
     <section className={`relative w-full h-screen mx-auto`}>
       <div
-        className={`absolute inset-0 top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 z-10 pointer-events-none`}
+        className={`absolute inset-0 top-[96px] sm:top-[120px] max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5 z-10 pointer-events-none`}
       >
         <div className='flex flex-col justify-center items-center mt-5'>
           <div className='w-5 h-5 rounded-full bg-[#915EFF]' />
@@ -73,12 +73,12 @@ const Hero = () => {
             <span className='text-white font-semibold'>{role}</span>
             <span className='ml-0.5 inline-block w-[3px] h-[0.9em] align-[-0.1em] bg-[#915EFF] animate-pulse' />
             <br />
-            <span className='text-[15px] sm:text-[18px] lg:text-[20px] text-secondary'>
+            <span className='block mt-1 text-[14px] sm:text-[18px] lg:text-[20px] leading-snug text-secondary'>
               I build and ship cloud apps with AWS, Kubernetes, Terraform, Node.js & React.
             </span>
           </p>
 
-          <div className='mt-6 flex flex-wrap gap-3 pointer-events-auto'>
+          <div className='mt-5 sm:mt-6 flex flex-wrap gap-3 pointer-events-auto'>
             {/* Outer span floats; inner link handles hover, so the two transforms don't clash. */}
             <span className='inline-block animate-float'>
               <a
@@ -107,9 +107,12 @@ const Hero = () => {
         </div>
       </div>
 
-      <ComputersCanvas/>
+      {/* On phones the model sits below the text instead of behind it. */}
+      <div className='absolute inset-x-0 bottom-0 top-[54%] sm:top-0'>
+        <ComputersCanvas/>
+      </div>
 
-      <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center'>
+      <div className='absolute bottom-6 xs:bottom-10 w-full flex justify-center items-center'>
         <a href='#about'>
         {/* moveable dot box */}
           <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>

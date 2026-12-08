@@ -6,12 +6,12 @@ import { motion, useInView } from "framer-motion";
 import { styles } from "../styles";
 import { services, certifications, achievements, stats } from "../constants";
 import { SectionWrapper } from "../hoc";
-import { fadeIn, textVariant } from "../utils/motion";
+import { fadeIn, reveal, textVariant } from "../utils/motion";
 // hello
 const ServiceCard = ({ index, title, icon }) => (
   <Tilt className='xs:w-[250px] w-full'>
     <motion.div
-      variants={fadeIn("right", "spring", index * 0.5, 0.75)}
+      {...reveal(fadeIn("right", "spring", (index % 2) * 0.2, 0.75))}
       className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
     >
       <div
@@ -78,7 +78,7 @@ const StatCard = ({ value, label }) => {
 };
 
 const CertBadge = ({ index, title, level, issuer, logo, accent, verifyUrl }) => (
-  <motion.div variants={fadeIn("up", "spring", index * 0.2, 0.75)} className='h-full'>
+  <motion.div {...reveal(fadeIn("up", "spring", index * 0.2, 0.75))} className='h-full'>
     {/* Hover lives on this inner wrapper: framer-motion controls the outer element's transform. */}
     <div
       className='group h-full green-pink-gradient p-[1px] rounded-2xl shadow-card transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_18px_40px_-10px_rgba(145,94,255,0.65)]'
@@ -133,7 +133,7 @@ const AwardFeature = ({ title, year, issuer, description, presentedAt, image, fu
 
   return (
     <motion.div
-      variants={fadeIn("up", "spring", 0.2, 0.75)}
+      {...reveal(fadeIn("up", "spring", 0.1, 0.75), 0.1)}
       className='mt-4 p-[1px] rounded-2xl shadow-card bg-gradient-to-r from-[#f5c26b] via-[#915EFF] to-[#f5c26b]'
     >
       <div className='bg-tertiary rounded-2xl overflow-hidden grid md:grid-cols-[1.15fr_1fr]'>
@@ -225,7 +225,7 @@ const About = () => {
       </motion.p>
 
       <motion.div
-        variants={fadeIn("", "", 0.2, 1)}
+        {...reveal(fadeIn("", "", 0.1, 1))}
         className='mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4'
       >
         {stats.map((stat) => (

@@ -6,7 +6,7 @@ import { styles } from "../styles";
 import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
-import { fadeIn, textVariant } from "../utils/motion";
+import { fadeIn, reveal, textVariant } from "../utils/motion";
 
 const ProjectCard = ({
   index,
@@ -20,7 +20,7 @@ const ProjectCard = ({
 }) => {
   return (
     <motion.div
-      variants={fadeIn("up", "spring", index * 0.5, 0.75)}
+      {...reveal(fadeIn("up", "spring", (index % 3) * 0.15, 0.75))}
       className="h-full"
     >
       <Tilt
@@ -207,7 +207,7 @@ const Works = () => {
         </motion.p>
       </div>
 
-      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 auto-rows-fr gap-7">
+      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 md:auto-rows-fr gap-7">
         {projects.map((project, index) => (
           <ProjectCard
             key={`project-${index}`}

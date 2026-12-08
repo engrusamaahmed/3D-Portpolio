@@ -86,3 +86,12 @@ export const textVariant = (delay) => {
       },
     };
   };
+
+// Props that make an element animate when it scrolls into view itself,
+// instead of waiting on its section. Used for items in long lists.
+export const reveal = (variants, amount = 0.15) => ({
+  variants,
+  initial: "hidden",
+  whileInView: "show",
+  viewport: { once: true, amount },
+});
