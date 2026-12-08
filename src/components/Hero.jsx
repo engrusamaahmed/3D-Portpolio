@@ -47,13 +47,23 @@ const Hero = () => {
 
         <div>
           {profile.openToWork && (
-            <span className='inline-flex items-center gap-2 rounded-full border border-[#915EFF]/50 bg-[#915EFF]/10 px-3 py-1 text-[13px] text-white-100'>
+            <a
+              href='#contact'
+              title="I'm available for new roles. Get in touch"
+              className='group pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#915EFF]/50 bg-[#915EFF]/10 px-3 py-1 text-[13px] text-white-100 cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:border-green-400 hover:bg-green-400/15 hover:text-white hover:shadow-[0_0_18px_rgba(74,222,128,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400'
+            >
               <span className='relative flex h-2.5 w-2.5'>
                 <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75' />
                 <span className='relative inline-flex h-2.5 w-2.5 rounded-full bg-green-400' />
               </span>
               Open to work
-            </span>
+              <span
+                aria-hidden='true'
+                className='inline-block max-w-0 opacity-0 -translate-x-1 overflow-hidden whitespace-nowrap transition-all duration-300 group-hover:max-w-[120px] group-hover:opacity-100 group-hover:translate-x-0'
+              >
+                · Let&apos;s talk →
+              </span>
+            </a>
           )}
 
           <h1 className={`${styles.heroHeadText} text-white`}>
@@ -69,19 +79,30 @@ const Hero = () => {
           </p>
 
           <div className='mt-6 flex flex-wrap gap-3 pointer-events-auto'>
-            <a
-              href='#contact'
-              className='bg-[#915EFF] hover:bg-[#7a45f0] py-3 px-6 rounded-xl text-[#fff] font-bold shadow-lg shadow-[#915EFF]/30 transition-colors'
-            >
-              Hire Me
-            </a>
-            <a
-              href={resume.pdf}
-              download={resume.pdfName}
-              className='bg-tertiary/80 hover:bg-tertiary py-3 px-6 rounded-xl text-white font-bold border border-[#915EFF]/50 transition-colors'
-            >
-              Download CV
-            </a>
+            {/* Outer span floats; inner link handles hover, so the two transforms don't clash. */}
+            <span className='inline-block animate-float'>
+              <a
+                href={resume.pdf}
+                download={resume.pdfName}
+                className='cv-btn inline-flex items-center gap-2 py-3 px-6 rounded-xl text-white font-bold'
+              >
+                <svg
+                  className='cv-icon relative z-[2]'
+                  width='18'
+                  height='18'
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  stroke='currentColor'
+                  strokeWidth='2.2'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  aria-hidden='true'
+                >
+                  <path d='M12 3v12M7 10l5 5 5-5M5 21h14' />
+                </svg>
+                <span className='relative z-[2]'>Download CV</span>
+              </a>
+            </span>
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { styles } from "../styles";
 import { navLinks } from "../constants";
 import { logo, menu, close } from "../assets";
-import dp from "../assets/company/dp.svg";
+import dp from "../assets/avatar-photo-light.svg";
 import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {

@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {Tilt} from "react-tilt";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 
 import { styles } from "../styles";
 import { services, certifications, achievements, stats } from "../constants";
@@ -36,14 +36,56 @@ const ServiceCard = ({ index, title, icon }) => (
   </Tilt>
 );
 
+// Counts a stat like "10+" up from 0 the first time it scrolls into view.
+const StatCard = ({ value, label }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const [, target = "0", suffix = ""] = String(value).match(/^(\d+)(.*)$/) || [];
+  const end = Number(target);
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCount(end);
+      return undefined;
+    }
+    let frame;
+    const start = performance.now();
+    const duration = 1200;
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      setCount(Math.round(end * (1 - Math.pow(1 - progress, 3))));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, end]);
+
+  return (
+    <div
+      ref={ref}
+      className='group bg-tertiary rounded-2xl py-5 px-4 text-center border border-[#915EFF]/20 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-[#915EFF]/70 hover:shadow-[0_14px_34px_-10px_rgba(145,94,255,0.6)] cursor-default'
+    >
+      <p className='text-[40px] sm:text-[48px] font-black leading-none bg-gradient-to-r from-[#915EFF] to-[#00cea8] bg-clip-text text-transparent transition-transform duration-300 group-hover:scale-110'>
+        {Number.isNaN(end) ? value : `${count}${suffix}`}
+      </p>
+      <p className='mt-2 text-secondary text-[14px] transition-colors duration-300 group-hover:text-white'>
+        {label}
+      </p>
+    </div>
+  );
+};
+
 const CertBadge = ({ index, title, level, issuer, logo, accent, verifyUrl }) => (
-  <motion.div
-    variants={fadeIn("up", "spring", index * 0.2, 0.75)}
-    className='green-pink-gradient p-[1px] rounded-2xl shadow-card'
-  >
+  <motion.div variants={fadeIn("up", "spring", index * 0.2, 0.75)} className='h-full'>
+    {/* Hover lives on this inner wrapper: framer-motion controls the outer element's transform. */}
+    <div
+      className='group h-full green-pink-gradient p-[1px] rounded-2xl shadow-card transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_18px_40px_-10px_rgba(145,94,255,0.65)]'
+    >
     <div className='bg-tertiary rounded-2xl p-5 h-full flex items-center gap-5'>
       <div
-        className='shrink-0 w-20 h-20 rounded-full bg-[#fff] flex items-center justify-center'
+        className='shrink-0 w-20 h-20 rounded-full bg-[#fff] flex items-center justify-center transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-[10deg]'
         style={{ boxShadow: `0 0 0 4px ${accent}55, 0 0 24px ${accent}55` }}
       >
         <img src={logo} alt={issuer} className='w-12 h-12 object-contain' />
@@ -52,7 +94,7 @@ const CertBadge = ({ index, title, level, issuer, logo, accent, verifyUrl }) => 
         <p className='text-[12px] uppercase tracking-wider' style={{ color: accent }}>
           {issuer}
         </p>
-        <h3 className='text-white font-bold text-[18px] leading-snug'>{title}</h3>
+        <h3 className='text-white font-bold text-[18px] leading-snug transition-colors duration-300 group-hover:text-[#915EFF]'>{title}</h3>
         <p className='text-secondary text-[14px]'>{level}</p>
         {verifyUrl ? (
           <a
@@ -69,6 +111,7 @@ const CertBadge = ({ index, title, level, issuer, logo, accent, verifyUrl }) => 
           </span>
         )}
       </div>
+    </div>
     </div>
   </motion.div>
 );
@@ -186,15 +229,7 @@ const About = () => {
         className='mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4'
       >
         {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className='bg-tertiary rounded-2xl py-5 px-4 text-center border border-[#915EFF]/20'
-          >
-            <p className='text-[40px] sm:text-[48px] font-black leading-none bg-gradient-to-r from-[#915EFF] to-[#00cea8] bg-clip-text text-transparent'>
-              {stat.value}
-            </p>
-            <p className='mt-2 text-secondary text-[14px]'>{stat.label}</p>
-          </div>
+          <StatCard key={stat.label} {...stat} />
         ))}
       </motion.div>
 
