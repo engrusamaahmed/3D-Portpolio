@@ -10,6 +10,8 @@ import ThemeToggle from "./ThemeToggle";
 const Navbar = () => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
+  // Bumped on every click so the avatar animation restarts each time.
+  const [avatarClicks, setAvatarClicks] = useState(0);
 
   return (
     <nav
@@ -18,18 +20,30 @@ const Navbar = () => {
       <div className="flex w-full justify-between items-center mx-auto max-w-7xl">
         <Link
           to="/"
-          className="flex items-center gap-2"
+          className="group flex items-center gap-2"
           onClick={() => {
             setActive("");
-            window.scrollTo(0, 0);
+            setAvatarClicks((n) => n + 1);
+            window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <img
-            src={dp}
-            alt="logo"
-            className="w-9 h-9 object-contain rounded-full"
-          />
-          <p className="text-white text-[18px] font-bold cursor-pointer flex ">
+          <span className="relative inline-flex w-9 h-9">
+            {avatarClicks > 0 && (
+              <span key={`ripple-${avatarClicks}`} aria-hidden="true">
+                <span className="avatar-ripple" />
+                <span className="avatar-ripple avatar-ripple--late" />
+              </span>
+            )}
+            <img
+              key={`avatar-${avatarClicks}`}
+              src={dp}
+              alt="Engr Usama Ahmed"
+              className={`relative w-9 h-9 object-contain rounded-full ring-2 ring-transparent transition-[box-shadow,transform] duration-300 group-hover:ring-[#915EFF] group-hover:scale-110 ${
+                avatarClicks > 0 ? "avatar-pop" : ""
+              }`}
+            />
+          </span>
+          <p className="text-white text-[18px] font-bold cursor-pointer flex transition-colors duration-300 group-hover:text-[#915EFF]">
             Engr Usama Ahmed
           </p>
         </Link>
