@@ -208,7 +208,7 @@ const experiences = [
     company_name: "Magnus Mage · Lahore, Pakistan",
     icon: meta,
     iconBg: "#E6DEDD",
-    date: "Jan 2023 - Apr 2023",
+    date: "Jan 2022 - Apr 2023",
     points: [
       "Developed responsive frontends for the V2F and Liboex cryptocurrency exchanges and the Nynx web project.",
       "Turned designs into reusable, responsive UI components and integrated them with REST APIs.",
