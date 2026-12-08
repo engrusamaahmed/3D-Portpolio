@@ -31,22 +31,11 @@ import freedompop from "../assets/freedompop.jpg";
 import unrealmobile from "../assets/unrealmobile.jpg";
 
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },
-  {
-    id: "resume",
-    title: "Resume",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "about", title: "About" },
+  { id: "work", title: "Experience" },
+  { id: "projects", title: "Projects" },
+  { id: "resume", title: "CV" },
+  { id: "contact", title: "Contact" },
 ];
 
 export const resume = {

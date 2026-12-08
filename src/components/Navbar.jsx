@@ -47,8 +47,8 @@ const Navbar = () => {
             Engr Usama Ahmed
           </p>
         </Link>
-        <div className="hidden sm:flex items-center gap-8">
-        <ul className="list-none flex flex-row gap-10">
+        <div className="hidden lg:flex items-center gap-8">
+        <ul className="list-none flex flex-row gap-8">
           {navLinks.map((link) => (
             <li
               key={link.id}
@@ -64,7 +64,7 @@ const Navbar = () => {
         <ThemeToggle />
         </div>
 
-        <div className="sm:hidden flex flex-1 justify-end items-center gap-3">
+        <div className="lg:hidden flex flex-1 justify-end items-center gap-3">
           <ThemeToggle />
           <img
             src={toggle ? close : menu}
@@ -76,7 +76,7 @@ const Navbar = () => {
           <div
             className={`${
               !toggle ? "hidden" : "flex"
-            } p-6 bg-tertiary border border-[#915EFF]/30 shadow-card absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
+            } p-6 bg-tertiary border border-[#915EFF]/30 shadow-card absolute top-20 right-0 mx-4 my-2 min-w-[180px] z-10 rounded-xl`}
           >
             <ul className="list-none flex justify-end items-start flex-1 flex-col gap-4">
               {navLinks.map((nav) => (

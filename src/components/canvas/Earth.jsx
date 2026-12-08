@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 
 import CanvasLoader from "../Loader";
+import AllowPageScroll from "./AllowPageScroll";
 
 const Earth = () => {
   const earth = useGLTF("./planet/scene.gltf");
@@ -28,11 +29,13 @@ const EarthCanvas = () => {
     >
       <Suspense fallback={<CanvasLoader />}>
         <OrbitControls
+          makeDefault
           autoRotate
           enableZoom={false}
           maxPolarAngle={Math.PI / 2}
           minPolarAngle={Math.PI / 2}
         />
+        <AllowPageScroll />
         <Earth />
 
         <Preload all />
