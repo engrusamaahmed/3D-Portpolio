@@ -10,26 +10,35 @@ import useDialog from "../hooks/useDialog";
 import ThemeToggle from "./ThemeToggle";
 
 // Native size of public/portrait.webp. The lightbox never scales past this.
-const PORTRAIT_W = 380;
-const PORTRAIT_H = 420;
+const PORTRAIT_W = 640;
+const PORTRAIT_H = 1000;
+// The face sits in the top of the crop. The opening circle is centered here
+// so it matches the navbar photo instead of the middle of the suit.
+const FACE_Y = 0.24;
 
 const PortraitDialog = ({ origin, onClose }) => {
   const dialogRef = useDialog(true, onClose);
   const reduce = useReducedMotion();
 
   const finalW = Math.min(
-    window.innerWidth * 0.78,
-    360,
-    window.innerHeight * 0.72 * (PORTRAIT_W / PORTRAIT_H)
+    window.innerWidth * 0.72,
+    440,
+    window.innerHeight * 0.78 * (PORTRAIT_W / PORTRAIT_H)
   );
   const finalH = finalW * (PORTRAIT_H / PORTRAIT_W);
-  const dx = origin.left + origin.width / 2 - window.innerWidth / 2;
-  const dy = origin.top + origin.height / 2 - window.innerHeight / 2;
+  const faceOffsetY = (FACE_Y - 0.5) * finalH;
   const fromAvatar = {
-    x: dx,
-    y: dy,
+    x: origin.left + origin.width / 2 - window.innerWidth / 2,
+    y: origin.top + origin.height / 2 - window.innerHeight / 2 - faceOffsetY,
     scale: origin.width / finalW,
-    borderRadius: 200,
+    clipPath: `circle(${finalW / 2}px at 50% ${FACE_Y * 100}%)`,
+  };
+  const shown = {
+    x: 0,
+    y: 0,
+    scale: 1,
+    clipPath: `circle(${Math.hypot(finalW, finalH)}px at 50% ${FACE_Y * 100}%)`,
+    borderRadius: 28,
   };
 
   return createPortal(
@@ -57,9 +66,9 @@ const PortraitDialog = ({ origin, onClose }) => {
           height={PORTRAIT_H}
           draggable={false}
           className="pointer-events-auto block w-full object-cover shadow-[0_24px_70px_rgba(0,0,0,0.55)] ring-2 ring-[#915EFF]"
-          style={{ height: finalH }}
+          style={{ height: finalH, transformOrigin: `50% ${FACE_Y * 100}%`, borderRadius: 28 }}
           initial={reduce ? false : fromAvatar}
-          animate={{ x: 0, y: 0, scale: 1, borderRadius: 28 }}
+          animate={shown}
           exit={reduce ? undefined : fromAvatar}
           transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 340, damping: 32 }}
           onClick={(event) => event.stopPropagation()}
@@ -193,9 +202,9 @@ const Navbar = () => {
             }}
           >
             <img
-              src="/avatar-photo-light.svg"
+              src="/avatar-close.webp"
               alt=""
-              className="h-9 w-9 rounded-full object-contain ring-2 ring-transparent transition-[box-shadow,transform] duration-300 hover:scale-110 hover:ring-[#915EFF]"
+              className="h-9 w-9 rounded-full object-cover object-[center_18%] ring-2 ring-transparent transition-[box-shadow,transform] duration-300 hover:scale-110 hover:ring-[#915EFF]"
             />
           </button>
           <Link

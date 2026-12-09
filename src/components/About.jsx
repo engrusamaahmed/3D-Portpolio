@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {Tilt} from "react-tilt";
 import { motion, useInView } from "framer-motion";
 
 import { styles } from "../styles";
@@ -8,36 +7,28 @@ import { services, certifications, achievements, stats } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, reveal, textVariant } from "../utils/motion";
 import useDialog from "../hooks/useDialog";
-import useMediaQuery from "../hooks/useMediaQuery";
 
-const ServiceCard = ({ index, title, icon, still }) => {
-  const card = (
-    <motion.div
-      {...reveal(fadeIn("right", "spring", (index % 2) * 0.2, 0.75))}
-      className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
-    >
+const ServiceCard = ({ index, title, icon }) => (
+  <motion.div
+    {...reveal(fadeIn("right", "spring", (index % 2) * 0.2, 0.75))}
+    className='xs:w-[250px] w-full'
+  >
+    {/* Hover lives on this inner wrapper: framer-motion controls the outer element's transform. */}
+    <div className='group green-pink-gradient p-[1px] rounded-[20px] shadow-card transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_18px_40px_-10px_rgba(145,94,255,0.65)]'>
       <div className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'>
         <img
           src={icon}
           alt=''
-          className='w-20 h-20 object-contain'
+          className='w-20 h-20 object-contain transition-transform duration-500 ease-out group-hover:scale-110'
         />
 
-        <h3 className='text-white text-[20px] font-bold text-center'>
+        <h3 className='text-white text-[20px] font-bold text-center transition-colors duration-300 group-hover:text-[#915EFF]'>
           {title}
         </h3>
       </div>
-    </motion.div>
-  );
-
-  if (still) return <div className='xs:w-[250px] w-full'>{card}</div>;
-
-  return (
-    <Tilt options={{ max: 15, scale: 1, speed: 450 }} className='xs:w-[250px] w-full'>
-      {card}
-    </Tilt>
-  );
-};
+    </div>
+  </motion.div>
+);
 
 // Counts a stat like "10+" up from 0 the first time it scrolls into view.
 const StatCard = ({ value, label }) => {
@@ -196,8 +187,6 @@ const AwardFeature = ({ title, year, issuer, description, presentedAt, image, fu
 };
 
 const About = () => {
-  const stillCards = useMediaQuery("(pointer: coarse), (prefers-reduced-motion: reduce)");
-
   return (
     <>
       <motion.div variants={textVariant()}>
@@ -248,7 +237,7 @@ const About = () => {
 
       <div className='mt-20 flex flex-wrap gap-10'>
         {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} still={stillCards} {...service} />
+          <ServiceCard key={service.title} index={index} {...service} />
         ))}
       </div>
     </>
