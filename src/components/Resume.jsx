@@ -4,8 +4,11 @@ import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { resume } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
+import useNearView from "../hooks/useNearView";
 
 const Resume = () => {
+  const [frameRef, showPdf] = useNearView("400px 0px");
+
   return (
     <>
       <motion.div variants={textVariant()}>
@@ -45,12 +48,16 @@ const Resume = () => {
         className='mt-10 green-pink-gradient p-[1px] rounded-2xl shadow-card'
       >
         {/* Phones and tablets often can't show a PDF inline, so they get the buttons above instead. */}
-        <div className='hidden md:block bg-tertiary rounded-2xl overflow-hidden'>
-          <iframe
-            src={`${resume.pdf}#view=FitH&toolbar=1`}
-            title='Engr Usama Ahmed CV'
-            className='w-full h-[85vh] min-h-[600px] bg-[#fff]'
-          />
+        <div ref={frameRef} className='hidden md:block bg-tertiary rounded-2xl overflow-hidden'>
+          {showPdf ? (
+            <iframe
+              src={`${resume.pdf}#view=FitH&toolbar=1`}
+              title='Engr Usama Ahmed CV'
+              className='w-full h-[85vh] min-h-[600px] bg-[#fff]'
+            />
+          ) : (
+            <div className='w-full h-[85vh] min-h-[600px] bg-[#fff]' />
+          )}
         </div>
         <div className='md:hidden bg-tertiary rounded-2xl p-6 text-center'>
           <p className='text-white font-bold text-[18px]'>Engr Usama Ahmed CV</p>

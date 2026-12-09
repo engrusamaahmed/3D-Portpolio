@@ -17,6 +17,7 @@ const Contact = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null);
 
   const handleChange = (e) => {
     const { target } = e;
@@ -26,6 +27,7 @@ const Contact = () => {
       ...form,
       [name]: value,
     });
+    if (status) setStatus(null);
   };
 
   const handleSubmit = async (e) => {
@@ -60,13 +62,17 @@ const Contact = () => {
         throw new Error(data.message || `Request failed (${res.status})`);
       }
 
-      alert("Thank you. I will get back to you as soon as possible.");
+      setStatus({
+        type: "success",
+        text: "Thanks, your message is on its way. I'll reply soon.",
+      });
       setForm({ name: "", email: "", message: "", _honey: "" });
     } catch (error) {
       console.error(error);
-      alert(
-        `Sorry, your message could not be sent. Please email me directly at ${profile.email}.`
-      );
+      setStatus({
+        type: "error",
+        text: `That message didn't send. Email me at ${profile.email}.`,
+      });
     } finally {
       setLoading(false);
     }
@@ -109,7 +115,8 @@ const Contact = () => {
               required
               value={form.name}
               onChange={handleChange}
-              placeholder="What's your good name?"
+              autoComplete='name'
+              placeholder='Your name'
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
@@ -121,7 +128,8 @@ const Contact = () => {
               required
               value={form.email}
               onChange={handleChange}
-              placeholder="What's your email address?"
+              autoComplete='email'
+              placeholder='you@company.com'
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
@@ -133,7 +141,7 @@ const Contact = () => {
               required
               value={form.message}
               onChange={handleChange}
-              placeholder='What you want to say?'
+              placeholder='Tell me about the role or project'
               className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
             />
           </label>
@@ -153,10 +161,19 @@ const Contact = () => {
           <button
             type='submit'
             disabled={loading}
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
+            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]'
           >
             {loading ? "Sending..." : "Send"}
           </button>
+
+          {status && (
+            <p
+              role='status'
+              className={`text-[15px] ${status.type === "success" ? "text-green-400" : "text-red-400"}`}
+            >
+              {status.text}
+            </p>
+          )}
         </form>
       </motion.div>
 

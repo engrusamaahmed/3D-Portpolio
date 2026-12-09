@@ -1,12 +1,15 @@
-import React, { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
 import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { github } from "../assets";
 import { SectionWrapper } from "../hoc";
-import { projects } from "../constants";
+import projects from "../constants/projects";
 import { fadeIn, reveal, textVariant } from "../utils/motion";
+import useDialog from "../hooks/useDialog";
+import useMediaQuery from "../hooks/useMediaQuery";
+import useNearView from "../hooks/useNearView";
 
 const ProjectCard = ({
   index,
@@ -14,25 +17,19 @@ const ProjectCard = ({
   description,
   tags,
   image,
+  loadImage,
   source_code_link,
   caseStudy,
   onOpenCaseStudy,
+  still,
 }) => {
-  return (
+  const card = (
     <motion.div
       {...reveal(fadeIn("up", "spring", (index % 3) * 0.15, 0.75))}
-      className="h-full"
+      className="bg-tertiary p-5 rounded-2xl w-full h-full flex flex-col"
     >
-      <Tilt
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className="bg-tertiary p-5 rounded-2xl w-full h-full flex flex-col"
-      >
         <div className="relative w-full h-[230px]">
-          {image ? (
+          {image && loadImage ? (
             <img
               src={image}
               alt={name}
@@ -40,6 +37,8 @@ const ProjectCard = ({
               decoding="async"
               className="w-full h-full object-cover rounded-2xl"
             />
+          ) : image ? (
+            <div className="w-full h-full rounded-2xl bg-black-200" />
           ) : (
             <div className="w-full h-full rounded-2xl bg-gradient-to-br from-[#804dee] to-[#1d1836] flex flex-col justify-center items-center p-6 text-center">
               <p className="text-[#fff] font-black text-[28px] leading-tight">
@@ -50,21 +49,28 @@ const ProjectCard = ({
 
           {source_code_link && (
             <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-              <div
-                onClick={() => window.open(source_code_link, "_blank")}
+              <a
+                href={source_code_link}
+                target="_blank"
+                rel="noreferrer"
                 title={source_code_link.includes("github.com") ? "View code" : "Visit site"}
-                className="black-gradient h-10 w-10 rounded-full flex justify-center items-center cursor-pointer"
+                aria-label={
+                  source_code_link.includes("github.com")
+                    ? `View ${name} source code`
+                    : `Visit ${name}`
+                }
+                className="black-gradient h-10 w-10 rounded-full flex justify-center items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]"
               >
                 {source_code_link.includes("github.com") ? (
                   <img
                     src={github}
-                    alt="Github"
+                    alt=""
                     className="w-1/2 h-1/2 object-contain"
                   />
                 ) : (
-                  <span className="text-[#fff] text-[18px] font-bold">↗</span>
+                  <span className="text-[#fff] text-[18px] font-bold" aria-hidden="true">↗</span>
                 )}
-              </div>
+              </a>
             </div>
           )}
         </div>
@@ -91,27 +97,32 @@ const ProjectCard = ({
             Read case study →
           </button>
         )}
-      </Tilt>
     </motion.div>
+  );
+
+  if (still) return card;
+
+  return (
+    <Tilt
+      options={{
+        max: 15,
+        scale: 1,
+        speed: 450,
+      }}
+      className="h-full"
+    >
+      {card}
+    </Tilt>
   );
 };
 
 const CaseStudyModal = ({ project, onClose }) => {
-  useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
-    document.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-    };
-  }, [onClose]);
-
+  const dialogRef = useDialog(true, onClose);
   const { name, image, source_code_link, caseStudy: cs } = project;
 
   return createPortal(
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
@@ -126,7 +137,8 @@ const CaseStudyModal = ({ project, onClose }) => {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full black-gradient text-[#fff] text-[22px] leading-none"
+          data-autofocus
+          className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full black-gradient text-[#fff] text-[22px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]"
         >
           ×
         </button>
@@ -188,6 +200,9 @@ const CaseStudyModal = ({ project, onClose }) => {
 
 const Works = () => {
   const [openProject, setOpenProject] = useState(null);
+  const closeProject = useCallback(() => setOpenProject(null), []);
+  const still = useMediaQuery("(pointer: coarse), (prefers-reduced-motion: reduce)");
+  const [gridRef, loadImages] = useNearView("600px 0px");
 
   return (
     <>
@@ -209,19 +224,21 @@ const Works = () => {
         </motion.p>
       </div>
 
-      <div className="mt-20 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 md:auto-rows-fr gap-7">
+      <div ref={gridRef} className="mt-20 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 md:auto-rows-fr gap-7">
         {projects.map((project, index) => (
           <ProjectCard
-            key={`project-${index}`}
+            key={project.name}
             index={index}
             {...project}
+            loadImage={loadImages}
+            still={still}
             onOpenCaseStudy={() => setOpenProject(project)}
           />
         ))}
       </div>
 
       {openProject && (
-        <CaseStudyModal project={openProject} onClose={() => setOpenProject(null)} />
+        <CaseStudyModal project={openProject} onClose={closeProject} />
       )}
     </>
   );

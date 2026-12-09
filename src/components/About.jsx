@@ -7,25 +7,20 @@ import { styles } from "../styles";
 import { services, certifications, achievements, stats } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, reveal, textVariant } from "../utils/motion";
-// hello
-const ServiceCard = ({ index, title, icon }) => (
-  <Tilt className='xs:w-[250px] w-full'>
+import useDialog from "../hooks/useDialog";
+import useMediaQuery from "../hooks/useMediaQuery";
+
+const ServiceCard = ({ index, title, icon, still }) => {
+  const card = (
     <motion.div
       {...reveal(fadeIn("right", "spring", (index % 2) * 0.2, 0.75))}
       className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
     >
-      <div
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'
-      >
+      <div className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'>
         <img
           src={icon}
-          alt='web-development'
-          className='w-16 h-16 object-contain'
+          alt=''
+          className='w-20 h-20 object-contain'
         />
 
         <h3 className='text-white text-[20px] font-bold text-center'>
@@ -33,8 +28,16 @@ const ServiceCard = ({ index, title, icon }) => (
         </h3>
       </div>
     </motion.div>
-  </Tilt>
-);
+  );
+
+  if (still) return <div className='xs:w-[250px] w-full'>{card}</div>;
+
+  return (
+    <Tilt options={{ max: 15, scale: 1, speed: 450 }} className='xs:w-[250px] w-full'>
+      {card}
+    </Tilt>
+  );
+};
 
 // Counts a stat like "10+" up from 0 the first time it scrolls into view.
 const StatCard = ({ value, label }) => {
@@ -118,18 +121,8 @@ const CertBadge = ({ index, title, level, issuer, logo, accent, verifyUrl }) => 
 
 const AwardFeature = ({ title, year, issuer, description, presentedAt, image, fullImage }) => {
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-    };
-  }, [open]);
+  const close = () => setOpen(false);
+  const dialogRef = useDialog(open, close);
 
   return (
     <motion.div
@@ -173,17 +166,19 @@ const AwardFeature = ({ title, year, issuer, description, presentedAt, image, fu
       {open &&
         createPortal(
           <div
+            ref={dialogRef}
             className='fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4'
-            onClick={() => setOpen(false)}
+            onClick={close}
             role='dialog'
             aria-modal='true'
             aria-label={`${title} photo`}
           >
             <button
               type='button'
-              onClick={() => setOpen(false)}
+              onClick={close}
               aria-label='Close'
-              className='absolute top-4 right-4 w-11 h-11 rounded-full black-gradient text-[#fff] text-[24px] leading-none'
+              data-autofocus
+              className='absolute top-4 right-4 w-11 h-11 rounded-full black-gradient text-[#fff] text-[24px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#915EFF]'
             >
               ×
             </button>
@@ -201,6 +196,8 @@ const AwardFeature = ({ title, year, issuer, description, presentedAt, image, fu
 };
 
 const About = () => {
+  const stillCards = useMediaQuery("(pointer: coarse), (prefers-reduced-motion: reduce)");
+
   return (
     <>
       <motion.div variants={textVariant()}>
@@ -251,7 +248,7 @@ const About = () => {
 
       <div className='mt-20 flex flex-wrap gap-10'>
         {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
+          <ServiceCard key={service.title} index={index} still={stillCards} {...service} />
         ))}
       </div>
     </>

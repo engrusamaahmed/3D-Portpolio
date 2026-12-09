@@ -1,3 +1,5 @@
+// Kept as a reference. The tech section uses flat tiles: one canvas per icon
+// exhausts the browser's WebGL context limit and blanks the hero on scroll.
 import React, { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import {

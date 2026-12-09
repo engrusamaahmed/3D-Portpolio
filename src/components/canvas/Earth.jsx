@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { OrbitControls, useGLTF } from "@react-three/drei";
 
 import CanvasLoader from "../Loader";
 import AllowPageScroll from "./AllowPageScroll";
@@ -16,9 +16,8 @@ const Earth = () => {
 const EarthCanvas = () => {
   return (
     <Canvas
-      shadows
       frameloop='demand'
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       camera={{
         fov: 45,
         near: 0.1,
@@ -36,8 +35,6 @@ const EarthCanvas = () => {
         />
         <AllowPageScroll />
         <Earth />
-
-        <Preload all />
       </Suspense>
     </Canvas>
   );

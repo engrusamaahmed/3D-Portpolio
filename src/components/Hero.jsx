@@ -4,14 +4,18 @@ import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { ComputersCanvas } from "./canvas";
 import { profile, resume } from "../constants";
+import useMediaQuery from "../hooks/useMediaQuery";
 
 // Types each role out, pauses, deletes it, then moves to the next one.
+// The first role is visible immediately. Reduced motion keeps that role still.
 const useTypingText = (words, typeMs = 80, deleteMs = 40, pauseMs = 1600) => {
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [index, setIndex] = useState(0);
-  const [text, setText] = useState("");
+  const [text, setText] = useState(() => words[0] ?? "");
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    if (reduceMotion) return undefined;
     const word = words[index % words.length];
     let delay = deleting ? deleteMs : typeMs;
     if (!deleting && text === word) delay = pauseMs;
@@ -21,21 +25,25 @@ const useTypingText = (words, typeMs = 80, deleteMs = 40, pauseMs = 1600) => {
         setDeleting(true);
       } else if (deleting && text === "") {
         setDeleting(false);
-        setIndex((i) => i + 1);
+        setIndex((i) => (i + 1) % words.length);
       } else {
         setText(word.slice(0, text.length + (deleting ? -1 : 1)));
       }
     }, delay);
     return () => clearTimeout(timer);
-  }, [text, deleting, index, words, typeMs, deleteMs, pauseMs]);
+  }, [text, deleting, index, words, typeMs, deleteMs, pauseMs, reduceMotion]);
 
-  return text;
+  return reduceMotion ? words[0] ?? "" : text;
 };
 
 const Hero = () => {
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const role = useTypingText(profile.roles);
   // The 3D desk takes a moment to download, so a still image of it shows
   // first and fades out once the live model has drawn its first frame.
+  // Reduced motion and Save-Data keep the still image and skip WebGL.
+  const [saveData] = useState(() => navigator.connection?.saveData === true);
+  const stillHero = reduceMotion || saveData;
   const [modelReady, setModelReady] = useState(false);
   const onModelReady = useCallback(() => setModelReady(true), []);
 
@@ -49,7 +57,7 @@ const Hero = () => {
           <div className='w-1 sm:h-80 h-40 violet-gradient' />
         </div>
 
-        <div>
+        <div className='min-w-0 flex-1'>
           {profile.openToWork && (
             <a
               href='#contact'
@@ -74,21 +82,28 @@ const Hero = () => {
             Hi, I'm <span className='text-[#915EFF]'>Engr Usama Ahmed</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            <span className='text-white font-semibold'>{role}</span>
-            <span className='ml-0.5 inline-block w-[3px] h-[0.9em] align-[-0.1em] bg-[#915EFF] animate-pulse' />
+            <span className='sr-only'>{profile.roles.join(", ")}</span>
+            <span aria-hidden='true'>
+              <span className='text-white font-semibold'>{role}</span>
+              {!reduceMotion && (
+                <span className='ml-0.5 inline-block w-[3px] h-[0.9em] align-[-0.1em] bg-[#915EFF] animate-pulse' />
+              )}
+            </span>
             <br />
             <span className='block mt-1 text-[14px] sm:text-[18px] lg:text-[20px] leading-snug text-secondary'>
               I build and ship cloud apps with AWS, Kubernetes, Terraform, Node.js & React.
             </span>
           </p>
 
-          <div className='mt-5 sm:mt-6 flex flex-wrap gap-3 pointer-events-auto'>
-            {/* Outer span floats; inner link handles hover, so the two transforms don't clash. */}
-            <span className='inline-block animate-float'>
+          {/* Each button floats on its own wrapper so hover scale doesn't cancel the motion.
+              Download CV rises while View projects drops, by the same amount. */}
+          <div className='mt-5 sm:mt-6 pointer-events-auto'>
+            <div className='flex w-full flex-row items-stretch gap-2 sm:inline-flex sm:w-auto sm:flex-col sm:gap-3'>
+              <span className='inline-flex min-w-0 flex-1 animate-float sm:flex-none'>
               <a
                 href={resume.pdf}
                 download={resume.pdfName}
-                className='cv-btn inline-flex items-center gap-2 py-3 px-6 rounded-xl text-white font-bold'
+                className='cv-btn inline-flex min-w-0 w-full flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-3 text-[12px] font-bold text-white xs:gap-2 xs:px-3 xs:text-[13px] sm:flex-none sm:px-6 sm:text-base'
               >
                 <svg
                   className='cv-icon relative z-[2]'
@@ -106,7 +121,33 @@ const Hero = () => {
                 </svg>
                 <span className='relative z-[2]'>Download CV</span>
               </a>
-            </span>
+              </span>
+              <span className='inline-flex min-w-0 flex-1 animate-float-down sm:flex-none'>
+              <a
+                href='#projects'
+                className='cv-btn inline-flex min-w-0 w-full flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-3 text-[12px] font-bold text-white xs:gap-2 xs:px-3 xs:text-[13px] sm:flex-none sm:px-6 sm:text-base'
+              >
+                <svg
+                  className='cv-icon relative z-[2]'
+                  width='18'
+                  height='18'
+                  viewBox='0 0 24 24'
+                  fill='none'
+                  stroke='currentColor'
+                  strokeWidth='2.2'
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  aria-hidden='true'
+                >
+                  <rect x='3' y='3' width='7' height='7' rx='1.5' />
+                  <rect x='14' y='3' width='7' height='7' rx='1.5' />
+                  <rect x='3' y='14' width='7' height='7' rx='1.5' />
+                  <rect x='14' y='14' width='7' height='7' rx='1.5' />
+                </svg>
+                <span className='relative z-[2]'>View projects</span>
+              </a>
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -127,11 +168,11 @@ const Hero = () => {
             className={`hero-poster ${modelReady ? 'opacity-0' : 'opacity-100'}`}
           />
         </picture>
-        <ComputersCanvas onReady={onModelReady} />
+        {!stillHero && <ComputersCanvas onReady={onModelReady} />}
       </div>
 
       <div className='absolute bottom-6 xs:bottom-10 w-full flex justify-center items-center'>
-        <a href='#about'>
+        <a href='#about' aria-label='Scroll to about'>
         {/* moveable dot box */}
           <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>
             <motion.div
