@@ -333,3 +333,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .tech-tile { animation: none; }
 }
+
+/* Still image of the hero's 3D desk, shown until the model loads. The canvas
+   camera has a fixed vertical field of view, so the model's size follows the
+   canvas height: matching the height and centring gives the same framing. */
+.hero-poster {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}

@@ -8,7 +8,7 @@ import Works from "./components/Works";
 import Resume from "./components/Resume";
 import Feedbacks from "./components/Feedbacks";
 import Contact from "./components/Contact";
-import Stars from "./components/canvas/Stars";
+import { StarsCanvas } from "./components/canvas";
 
 
 
@@ -28,8 +28,7 @@ const App = () => {
          {/* <Feedbacks /> */}
         <div className='relative z-0'>
           <Contact />
-          {/* <StarsCanvas /> */}
-          <Stars/>
+          <StarsCanvas />
         </div>
         <footer className='border-t border-white/10 py-6 px-6 text-center text-[13px] text-secondary'>
           <p>© {new Date().getFullYear()} Engr Usama Ahmed. All rights reserved.</p>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
@@ -34,6 +34,10 @@ const useTypingText = (words, typeMs = 80, deleteMs = 40, pauseMs = 1600) => {
 
 const Hero = () => {
   const role = useTypingText(profile.roles);
+  // The 3D desk takes a moment to download, so a still image of it shows
+  // first and fades out once the live model has drawn its first frame.
+  const [modelReady, setModelReady] = useState(false);
+  const onModelReady = useCallback(() => setModelReady(true), []);
 
   return (
     <section className={`relative w-full min-h-screen sm:h-screen mx-auto`}>
@@ -111,8 +115,19 @@ const Hero = () => {
           below Download CV is the same on every screen height. The negative
           margin cancels the empty space above the desk inside the canvas,
           leaving a 40px gap. */}
-      <div className='relative h-[420px] -mt-[97px] sm:mt-0 sm:h-auto sm:absolute sm:inset-0'>
-        <ComputersCanvas/>
+      <div className='relative overflow-hidden h-[420px] -mt-[97px] sm:mt-0 sm:h-auto sm:absolute sm:inset-0'>
+        <picture>
+          <source media='(max-width: 500px)' srcSet='/hero-pc-mobile.webp' />
+          <img
+            src='/hero-pc.webp'
+            alt=''
+            aria-hidden='true'
+            fetchpriority='high'
+            decoding='async'
+            className={`hero-poster ${modelReady ? 'opacity-0' : 'opacity-100'}`}
+          />
+        </picture>
+        <ComputersCanvas onReady={onModelReady} />
       </div>
 
       <div className='absolute bottom-6 xs:bottom-10 w-full flex justify-center items-center'>

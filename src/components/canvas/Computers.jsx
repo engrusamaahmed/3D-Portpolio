@@ -1,12 +1,37 @@
-import React, { Suspense, useEffect, useState } from "react";
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
+import { Suspense, useEffect } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
+import { OrbitControls, useGLTF } from "@react-three/drei";
 
-import CanvasLoader from "../Loader";
 import AllowPageScroll from "./AllowPageScroll";
+import useMediaQuery from "../../hooks/useMediaQuery";
+
+// Compressed with gltf-transform (meshopt geometry, 1024px WebP textures):
+// about 1.4 MB, down from 15.7 MB for the original scene.gltf.
+const MODEL_URL = "/desktop_pc/scene.glb";
+
+// Calls onReady once the loaded model has been drawn, so the hero can fade
+// out its poster image without a blank frame in between.
+const ReadySignal = ({ onReady }) => {
+  const invalidate = useThree((state) => state.invalidate);
+
+  useEffect(() => {
+    if (!onReady) return;
+    invalidate();
+    let second;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => onReady());
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, [onReady, invalidate]);
+
+  return null;
+};
 
 const Computers = ({ isMobile }) => {
-  const computer = useGLTF("./desktop_pc/scene.gltf");
+  const computer = useGLTF(MODEL_URL);
 
   return (
     <mesh>
@@ -30,29 +55,8 @@ const Computers = ({ isMobile }) => {
   );
 };
 
-const ComputersCanvas = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    // Add a listener for changes to the screen size
-    const mediaQuery = window.matchMedia("(max-width: 500px)");
-
-    // Set the initial value of the `isMobile` state variable
-    setIsMobile(mediaQuery.matches);
-
-    // Define a callback function to handle changes to the media query
-    const handleMediaQueryChange = (event) => {
-      setIsMobile(event.matches);
-    };
-
-    // Add the callback function as a listener for changes to the media query
-    mediaQuery.addEventListener("change", handleMediaQueryChange);
-
-    // Remove the listener when the component is unmounted
-    return () => {
-      mediaQuery.removeEventListener("change", handleMediaQueryChange);
-    };
-  }, []);
+const ComputersCanvas = ({ onReady }) => {
+  const isMobile = useMediaQuery("(max-width: 500px)");
 
   return (
     <Canvas
@@ -60,9 +64,9 @@ const ComputersCanvas = () => {
       shadows
       dpr={[1, 2]}
       camera={{ position: [20, 3, 5], fov: 25 }}
-      gl={{ preserveDrawingBuffer: true }}
     >
-      <Suspense fallback={<CanvasLoader />}>
+      {/* No spinner: the hero shows a poster image of this scene until it is ready. */}
+      <Suspense fallback={null}>
         <OrbitControls
           makeDefault
           enableZoom={false}
@@ -71,11 +75,12 @@ const ComputersCanvas = () => {
         />
         <AllowPageScroll />
         <Computers isMobile={isMobile} />
+        <ReadySignal onReady={onReady} />
       </Suspense>
-
-      <Preload all />
     </Canvas>
   );
 };
+
+useGLTF.preload(MODEL_URL);
 
 export default ComputersCanvas;
