@@ -245,20 +245,13 @@ body {
 
 /* ---------- Hover & motion effects ---------- */
 
-/* Gentle continuous float. The two hero buttons use opposite directions. */
+/* Gentle continuous float for the Download CV button. */
 @keyframes float-y {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
-@keyframes float-y-down {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
-}
 .animate-float {
   animation: float-y 3s ease-in-out infinite;
-}
-.animate-float-down {
-  animation: float-y-down 3s ease-in-out infinite;
 }
 
 /* Rotating gradient border. --angle is animatable thanks to @property. */
@@ -296,7 +289,6 @@ body {
 /* Respect visitors who turn off animations in their system settings. */
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
-  .animate-float-down,
   .cv-btn,
   .cv-btn:hover .cv-icon {
     animation: none !important;

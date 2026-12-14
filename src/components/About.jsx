@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { motion, useInView } from "framer-motion";
 
 import { styles } from "../styles";
+import Ship from "./Ship";
 import { services, certifications, achievements, stats } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, reveal, textVariant } from "../utils/motion";
@@ -218,6 +219,8 @@ const About = () => {
           <StatCard key={stat.label} {...stat} />
         ))}
       </motion.div>
+
+      <Ship />
 
       <div className='mt-12'>
         <p className={styles.sectionSubText}>Certifications</p>
