@@ -10,12 +10,20 @@ import {
   docker,
   aws,
   kubernetes,
+  helm,
   terraform,
   nestjs,
   nextjs,
   vuejs,
   postgresql,
   huawei,
+  azure,
+  tailwind,
+  javascript,
+  ai,
+  cicd,
+  githubMark,
+  postman,
   devbatch,
   magnus,
 } from "../assets";
@@ -116,54 +124,27 @@ const achievements = [
 ];
 
 const technologies = [
-  {
-    name: "AWS",
-    icon: aws,
-  },
-  {
-    name: "Docker",
-    icon: docker,
-  },
-  {
-    name: "Kubernetes",
-    icon: kubernetes,
-  },
-  {
-    name: "Terraform",
-    icon: terraform,
-  },
-  {
-    name: "Node JS",
-    icon: nodejs,
-  },
-  {
-    name: "NestJS",
-    icon: nestjs,
-  },
-  {
-    name: "TypeScript",
-    icon: typescript,
-  },
-  {
-    name: "React JS",
-    icon: reactjs,
-  },
-  {
-    name: "Next JS",
-    icon: nextjs,
-  },
-  {
-    name: "Vue JS",
-    icon: vuejs,
-  },
-  {
-    name: "PostgreSQL",
-    icon: postgresql,
-  },
-  {
-    name: "MongoDB",
-    icon: mongodb,
-  },
+  { name: "AWS", icon: aws },
+  { name: "Azure", icon: azure },
+  { name: "Huawei", icon: huawei },
+  { name: "Docker", icon: docker },
+  { name: "Kubernetes", icon: kubernetes },
+  { name: "Helm", icon: helm },
+  { name: "Terraform", icon: terraform },
+  { name: "CI/CD", icon: cicd },
+  { name: "GitHub", icon: githubMark },
+  { name: "JavaScript", icon: javascript },
+  { name: "TypeScript", icon: typescript },
+  { name: "Node JS", icon: nodejs },
+  { name: "NestJS", icon: nestjs },
+  { name: "Postman", icon: postman },
+  { name: "React JS", icon: reactjs },
+  { name: "Next JS", icon: nextjs },
+  { name: "Vue JS", icon: vuejs },
+  { name: "Tailwind", icon: tailwind },
+  { name: "PostgreSQL", icon: postgresql },
+  { name: "MongoDB", icon: mongodb },
+  { name: "AI", icon: ai },
 ];
 
 const experiences = [
